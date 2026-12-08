@@ -12,4 +12,13 @@
   --color-upload-bg: #F7F8FC;
   --color-upload-border: #C9CDE8;
   --font-main: 'Montserrat', sans-serif;
+    --color-sidebar: #F3EAE1;
+  --color-danger-btn: #FF0000;
+  --color-muted-label: #757575;
+  --sidebar-width: 270px;
+  --page-padding: clamp(24px, 7.57vw, 109px);
+}
+
+@media (max-width: 991px) {
+  :root { --sidebar-width: 220px; }
 }

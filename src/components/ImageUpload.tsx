@@ -6,9 +6,17 @@ interface ImageUploadProps {
   onChange: (file: File | null) => void;
   initialPreview?: string;
   error?: string;
+  className?: string;
+  iconSize?: number;
 }
 
-export default function ImageUpload({ onChange, initialPreview, error }: ImageUploadProps) {
+export default function ImageUpload({
+  onChange,
+  initialPreview,
+  error,
+  className = '',
+  iconSize = 40,
+}: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(initialPreview ?? null);
 
@@ -26,14 +34,14 @@ export default function ImageUpload({ onChange, initialPreview, error }: ImageUp
     <>
       <button
         type="button"
-        className={`image-upload ${error ? 'is-invalid' : ''}`}
+        className={`image-upload ${className} ${error ? 'is-invalid' : ''}`}
         onClick={() => inputRef.current?.click()}
         aria-label="Upload image"
       >
         {preview ? (
           <img src={preview} alt="Preview" className="image-upload__preview" />
         ) : (
-          <CloudArrowUp size={40} className="image-upload__icon" />
+          <CloudArrowUp size={iconSize} className="image-upload__icon" />
         )}
       </button>
 

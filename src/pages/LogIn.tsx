@@ -32,7 +32,7 @@ export default function LogIn() {
     setError('');
     try {
       await login(values.email as string, values.password as string);
-      navigate('/dashboard');
+      navigate('/products');
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
