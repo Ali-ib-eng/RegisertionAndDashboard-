@@ -1,0 +1,15 @@
+:root {
+  --color-primary: #FEAF00;
+  --color-primary-dark: #E39D00;
+  --color-card: #FFFFFF;
+  --color-bg-start: #FFAF00;
+  --color-bg-end: #F9D547;
+  --color-text: #000000;
+  --color-label: #555555;
+  --color-muted: #6B6B6B;
+  --color-border: #DDDDDD;
+  --color-placeholder: #B5B5B5;
+  --color-upload-bg: #F7F8FC;
+  --color-upload-border: #C9CDE8;
+  --font-main: 'Montserrat', sans-serif;
+}

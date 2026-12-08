@@ -1,0 +1,154 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(110deg, var(--color-bg-start) 35%, var(--color-bg-end) 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 476px;
+  padding: 42px 30px 22px;
+  background: var(--color-card);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.auth-logo {
+  display: block;
+  height: 42px;
+  margin: 0 auto 40px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.auth-header__title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.auth-header__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.auth-footer {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.auth-footer a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.dynamic-form--login {
+  margin-top: 26px;
+}
+
+.dynamic-form__group {
+  margin-bottom: 16px;
+}
+
+.dynamic-form .form-label {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-label);
+}
+
+.dynamic-form .form-control {
+  height: 44px;
+  padding: 0 15px;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.dynamic-form .form-control::placeholder {
+  font-size: 13px;
+  color: var(--color-placeholder);
+}
+
+.dynamic-form .form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(254, 175, 0, 0.25);
+}
+
+.dynamic-form .form-control.is-invalid {
+  background-image: none;
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.dynamic-form__submit {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--color-primary-dark);
+  --bs-btn-hover-border-color: var(--color-primary-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+  --bs-btn-disabled-color: #fff;
+
+  width: 100%;
+  height: 44px;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+.image-upload {
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--color-upload-bg);
+  border: 1px dashed var(--color-upload-border);
+  border-radius: 4px;
+}
+
+.image-upload.is-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.image-upload__icon {
+  color: var(--color-primary);
+}
+
+.image-upload__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-height: 820px) {
+  .auth-page { padding: 16px; }
+  .auth-card { padding: 28px 30px 16px; }
+  .auth-logo { margin-bottom: 20px; }
+  .auth-header { margin-bottom: 20px; }
+  .dynamic-form--login { margin-top: 16px; }
+  .dynamic-form__group { margin-bottom: 10px; }
+  .dynamic-form .form-control,
+  .dynamic-form__submit { height: 40px; }
+  .dynamic-form__submit { margin-top: 16px; }
+  .auth-footer { margin-top: 18px; }
+}
