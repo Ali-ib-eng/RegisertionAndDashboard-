@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import AuthHeader from '../components/AuthHeader';
 import AuthFooter from '../components/AuthFooter';
 import DynamicForm from '../components/DynamicForm';
-import { registerRequest } from '../api/auth';
 import type { FieldGroup, FormValues } from '../mytypes/form';
 import { getErrorMessage } from '../Utils/getErrorMessage';
+import axios from 'axios';
+import { BASE_URL } from '../constants/constants';
 const signUpFields: FieldGroup[] = [
   {
     label: 'Name',
@@ -49,10 +50,22 @@ export default function SignUp() {
     setLoading(true);
     setError('');
     try {
-      await registerRequest({
+      /*await registerRequest({
         ...values,
         user_name: buildUserName(values.first_name as string, values.last_name as string),
-      });
+      });*/
+      const formData = new FormData();
+const payload = {
+  ...values,
+  user_name: buildUserName(values.first_name as string, values.last_name as string),
+};
+Object.entries(payload).forEach(([key, value]) => {
+  if (value !== null) formData.append(key, value);
+});
+
+await axios.post(`${BASE_URL}/register`, formData, {
+  headers: { Accept: 'application/json' },
+});
       navigate('/login');
     } catch (err) {
       setError(getErrorMessage(err));

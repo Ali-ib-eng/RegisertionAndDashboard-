@@ -5,7 +5,9 @@ import SignUp from '../pages/SignUp';
 import DashboardLayout from '../pages/DashboardLayout';
 import ProductsPage from '../pages/ProductsPage';
 import AddProductPage from '../pages/AddProductPage';
+import ProductDetailsPage from '../pages/ProductDetailsPage';
 import { getToken } from '../Utils/authStorage';
+
 
 const requireAuth = () => (getToken() ? null : redirect('/login'));
 const guestOnly = () => (getToken() ? redirect('/products') : null);
@@ -26,6 +28,7 @@ export const router = createBrowserRouter([
     children: [
       { path: '/products', element: <ProductsPage /> },
       { path: '/products/add', element: <AddProductPage /> },
+      { path: '/products/:id', element: <ProductDetailsPage /> },
     ],
   },
 ]);

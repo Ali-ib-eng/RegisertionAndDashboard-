@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import BackButton from '../components/BackButton';
+import axios from 'axios';
+import PageHeader from '../components/PageHeader';
 import ProductForm from '../components/ProductForm';
 import type { ProductFormValues } from '../mytypes/product';
-import { addProduct } from '../mytypes/products';
+import { authHeaders } from '../Utils/authStorage';
+import { BASE_URL } from '../constants/constants';
 import { getErrorMessage } from '../Utils/getErrorMessage';
-
 
 export default function AddProductPage() {
   const navigate = useNavigate();
@@ -16,7 +17,12 @@ export default function AddProductPage() {
     setLoading(true);
     setError('');
     try {
-      await addProduct(values);
+      const formData = new FormData();
+      formData.append('name', values.name);
+      formData.append('price', values.price);
+      if (values.image) formData.append('image', values.image);
+
+      await axios.post(`${BASE_URL}/items`, formData, { headers: authHeaders() });
       navigate('/products');
     } catch (err) {
       setError(getErrorMessage(err));
@@ -26,9 +32,8 @@ export default function AddProductPage() {
   };
 
   return (
-    <section className="form-page">
-      <BackButton to="/products" />
-      <h1 className="form-page__title">ADD NEW ITEM</h1>
+    <section className="inner-page inner-page--form">
+      <PageHeader title="ADD NEW ITEM" backTo="/products" />
       <ProductForm onSubmit={handleSubmit} loading={loading} error={error} />
     </section>
   );

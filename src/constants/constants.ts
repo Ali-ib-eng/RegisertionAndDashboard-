@@ -1,0 +1,1 @@
+export const BASE_URL = 'https://dashboard-back-api.wasmer.app/api';

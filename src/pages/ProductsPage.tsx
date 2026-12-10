@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import Pagination from '../components/Pagination';
-import { useProducts } from '../hooks/useProducts';
+
 import AllProduct from '../components/AllProduct';
+import { useProducts } from '../hooks/useProducts';
 
 const PAGE_SIZE = 8;
 

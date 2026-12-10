@@ -1,30 +1,9 @@
-.form-page {
-  padding: 24px var(--page-padding) 0 clamp(24px, 4.4vw, 64px);
-}
-.back-button {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #000;
-  border: 1px solid #000;
-  border-radius: 50%;
-}
-
-.form-page__title {
-  margin: 75px 0 0;
-  font-size: 64px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
 
 .product-form { margin-top: 75px; }
 
 .product-form__fields {
   display: grid;
-  grid-template-columns: 416fr 547fr;
+  grid-template-columns: 416fr 547fr; 
   column-gap: 3.4%;
   align-items: start;
 }
@@ -92,7 +71,6 @@
 }
 
 @media (max-height: 800px) {
-  .form-page__title { margin-top: 40px; font-size: 48px; }
   .product-form { margin-top: 40px; }
   .product-form .form-label { margin-bottom: 10px; font-size: 24px; }
   .product-form__group + .product-form__group { margin-top: 32px; }

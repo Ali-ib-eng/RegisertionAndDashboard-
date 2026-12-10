@@ -20,3 +20,8 @@ export const clearSession = () => {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 };
+
+export const authHeaders = () => ({
+  Accept: 'application/json',
+  Authorization: `Bearer ${getToken()}`,
+});

@@ -1,16 +1,26 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import axios from 'axios';
 import { AuthContext } from './AuthContext';
-import { loginRequest, logoutRequest } from '../api/auth';
-import type { User } from '../mytypes/auth';
-import { clearSession, getToken, getUser, saveSession} from '../Utils/authStorage';
+import type { LoginResponse, User } from '../mytypes/auth';
+import { authHeaders, clearSession, getToken, getUser, saveSession } from '../Utils/authStorage';
+import { BASE_URL } from '../constants/constants';
+
+
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(getUser);
   const [token, setToken] = useState<string | null>(getToken);
 
   const login = useCallback(async (email: string, password: string) => {
-    const data = await loginRequest(email, password);
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('password', password);
+
+    const { data } = await axios.post<LoginResponse>(`${BASE_URL}/login`, formData, {
+      headers: { Accept: 'application/json' },
+    });
+
     saveSession(data.token, data.user);
     setToken(data.token);
     setUser(data.user);
@@ -18,12 +28,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     try {
-      await logoutRequest();
-    } catch(error) {
-        //now only clear the session and set user and token to null, even if the logout request fails
-     console.log(error)
-    } 
-    finally {
+      await axios.post(`${BASE_URL}/logout`, null, { headers: authHeaders() });
+    } catch (error) {
+      console.warn('Logout request failed, logging out locally', error);
+    } finally {
       clearSession();
       setToken(null);
       setUser(null);

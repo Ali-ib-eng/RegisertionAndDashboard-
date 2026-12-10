@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import axios from 'axios';
 import type { Product } from '../mytypes/product';
-import { getProducts } from '../mytypes/products';
+import { BASE_URL } from '../constants/constants';
+import { authHeaders } from '../Utils/authStorage';
 import { getErrorMessage } from '../Utils/getErrorMessage';
+
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -11,8 +14,9 @@ export function useProducts() {
   useEffect(() => {
     let ignore = false;
 
-    getProducts()
-      .then((data) => !ignore && setProducts(data))
+    axios
+      .get<Product[]>(`${BASE_URL}/items`, { headers: authHeaders() })
+      .then((res) => !ignore && setProducts(res.data))
       .catch((err) => !ignore && setError(getErrorMessage(err)))
       .finally(() => !ignore && setLoading(false));
 
