@@ -4,8 +4,6 @@ import type { Product } from '../mytypes/product';
 import { BASE_URL } from '../constants/constants';
 import { authHeaders } from '../Utils/authStorage';
 import { getErrorMessage } from '../Utils/getErrorMessage';
-
-
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -25,5 +23,5 @@ export function useProducts() {
     };
   }, []);
 
-  return { products, loading, error };
+  return { products, setProducts, loading, error };
 }

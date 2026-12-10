@@ -4,9 +4,10 @@ import axios from 'axios';
 import PageHeader from '../components/PageHeader';
 import ProductForm from '../components/ProductForm';
 import type { ProductFormValues } from '../mytypes/product';
+import { buildProductFormData } from '../Utils/buildProductFormData';
 import { authHeaders } from '../Utils/authStorage';
-import { BASE_URL } from '../constants/constants';
 import { getErrorMessage } from '../Utils/getErrorMessage';
+import { BASE_URL } from '../constants/constants';
 
 export default function AddProductPage() {
   const navigate = useNavigate();
@@ -17,12 +18,9 @@ export default function AddProductPage() {
     setLoading(true);
     setError('');
     try {
-      const formData = new FormData();
-      formData.append('name', values.name);
-      formData.append('price', values.price);
-      if (values.image) formData.append('image', values.image);
-
-      await axios.post(`${BASE_URL}/items`, formData, { headers: authHeaders() });
+      await axios.post(`${BASE_URL}/items`, buildProductFormData(values), {
+        headers: authHeaders(),
+      });
       navigate('/products');
     } catch (err) {
       setError(getErrorMessage(err));

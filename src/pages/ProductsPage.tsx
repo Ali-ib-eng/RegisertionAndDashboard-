@@ -1,18 +1,23 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
-import Pagination from '../components/Pagination';
-
 import AllProduct from '../components/AllProduct';
+import Pagination from '../components/Pagination';
+import ConfirmModal from '../components/ConfirmModal';
 import { useProducts } from '../hooks/useProducts';
+import { useDeleteProduct } from '../hooks/useDeleteProduct';
 
 const PAGE_SIZE = 8;
 
 export default function ProductsPage() {
   const navigate = useNavigate();
-  const { products, loading, error } = useProducts();
+  const { products, setProducts, loading, error } = useProducts();
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+
+  const deletion = useDeleteProduct((id) =>
+    setProducts((prev) => prev.filter((product) => product.id !== id)),
+  );
 
   const filtered = useMemo(() => {
     const text = query.trim().toLowerCase();
@@ -31,9 +36,6 @@ export default function ProductsPage() {
     setQuery(value);
     setPage(1);
   };
-
-
-  const handleDelete = (id: number) => console.log('delete', id);
 
   const message = loading
     ? 'Loading products...'
@@ -54,12 +56,21 @@ export default function ProductsPage() {
         message={message}
         onOpen={(id) => navigate(`/products/${id}`)}
         onEdit={(id) => navigate(`/products/${id}/edit`)}
-        onDelete={handleDelete}
+        onDelete={deletion.request}
       />
 
       {totalPages > 0 && !message && (
         <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
       )}
+
+      <ConfirmModal
+        show={deletion.isOpen}
+        message="ARE YOU SURE YOU WANT TO DELETE THE PRODUCT?"
+        loading={deletion.deleting}
+        error={deletion.error}
+        onConfirm={deletion.confirm}
+        onCancel={deletion.cancel}
+      />
     </section>
   );
 }

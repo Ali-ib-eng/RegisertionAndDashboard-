@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { CloudArrowUp } from 'react-bootstrap-icons';
+import SafeImage from './SafeImage';
 
 interface ImageUploadProps {
   onChange: (file: File | null) => void;
@@ -39,7 +40,7 @@ export default function ImageUpload({
         aria-label="Upload image"
       >
         {preview ? (
-          <img src={preview} alt="Preview" className="image-upload__preview" />
+          <SafeImage src={preview} alt="Preview" className="image-upload__preview" />
         ) : (
           <CloudArrowUp size={iconSize} className="image-upload__icon" />
         )}

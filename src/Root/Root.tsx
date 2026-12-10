@@ -6,6 +6,7 @@ import DashboardLayout from '../pages/DashboardLayout';
 import ProductsPage from '../pages/ProductsPage';
 import AddProductPage from '../pages/AddProductPage';
 import ProductDetailsPage from '../pages/ProductDetailsPage';
+import EditProductPage from '../pages/EditProductPage';
 import { getToken } from '../Utils/authStorage';
 
 
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       { path: '/products', element: <ProductsPage /> },
       { path: '/products/add', element: <AddProductPage /> },
       { path: '/products/:id', element: <ProductDetailsPage /> },
+      { path: '/products/:id/edit', element: <EditProductPage /> },
     ],
   },
 ]);
